@@ -1,0 +1,105 @@
+/* Escopo do componente */
+:host { display: block; }
+
+/* ======= Variáveis locais ======= */
+:root, .home-root {
+  --primary-color: #2563eb;
+  --dark-color: #1e293b;
+  --light-bg: #f8fafc;
+}
+
+/* ======= Reset leve só aqui ======= */
+.home-root * { box-sizing: border-box; }
+
+/* Smooth Scrolling local (não mexe no app inteiro) */
+.home-root { scroll-behavior: smooth; }
+
+/* Navbar */
+.home-root .navbar {
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+}
+.home-root .navbar-brand { font-size: 1.5rem; letter-spacing: -0.5px; }
+.home-root .nav-link {
+  font-weight: 500; color: #64748b !important;
+  transition: color .3s ease; padding: .5rem 1rem !important;
+}
+.home-root .nav-link:hover { color: #1e293b !important; }
+
+/* Hero */
+.home-root .hero-section {
+  padding: 4rem 0 6rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+.home-root .min-vh-75 { min-height: 75vh; }
+.home-root .hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1; letter-spacing: -2px; font-weight: 800;
+}
+.home-root .badge { font-weight: 500; font-size: 0.875rem; }
+
+/* Code window */
+.home-root .code-window { overflow: hidden; font-family: 'Courier New', monospace; font-size: .875rem; line-height: 1.6; }
+.home-root .window-dot { width: 12px; height: 12px; }
+.home-root .code-window code { display: block; white-space: pre; overflow-x: auto; }
+
+/* Cards de recurso */
+.home-root .feature-card { transition: all .3s ease; border: 1px solid transparent; }
+.home-root .feature-card:hover { transform: translateY(-5px); border-color: #e2e8f0; }
+.home-root .feature-icon {
+  width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+}
+
+/* Pricing */
+.home-root .pricing-card { transition: all .3s ease; border: 2px solid transparent; }
+.home-root .pricing-card:hover { transform: translateY(-5px); border-color: #e2e8f0; }
+
+/* Docs */
+.home-root .doc-card .hover-lift { transition: all .3s ease; border: 1px solid transparent; }
+.home-root .doc-card:hover .hover-lift { transform: translateY(-5px); border-color: #e2e8f0; }
+.home-root .doc-icon { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+
+/* Botões */
+.home-root .btn { font-weight: 600; transition: all .3s ease; border-width: 2px; }
+.home-root .btn-dark { background-color: var(--dark-color); border-color: var(--dark-color); }
+.home-root .btn-dark:hover {
+  background-color: #0f172a; border-color: #0f172a; transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+.home-root .btn-outline-dark { color: var(--dark-color); border-color: var(--dark-color); }
+.home-root .btn-outline-dark:hover { background-color: var(--dark-color); border-color: var(--dark-color); transform: translateY(-2px); }
+.home-root .btn-warning { background-color: #fbbf24; border-color: #fbbf24; color: #1e293b; }
+.home-root .btn-warning:hover { background-color: #f59e0b; border-color: #f59e0b; transform: translateY(-2px); }
+
+/* Stats */
+.home-root .stat-item h3 { color: var(--primary-color); }
+
+/* Espaçamentos utilitários locais */
+.home-root .py-6 { padding: 5rem 0; }
+
+/* Anim */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.home-root .hero-section > .container > .row { animation: fadeInUp .8s ease-out; }
+
+/* Footer */
+.home-root footer a:hover { color: var(--primary-color) !important; }
+
+/* Custom colors */
+.home-root .bg-primary { background-color: var(--primary-color) !important; }
+.home-root .text-primary { color: var(--primary-color) !important; }
+.home-root .border-bottom { border-bottom: 1px solid #e2e8f0 !important; }
+
+/* Responsivo */
+@media (max-width: 991px) {
+  .home-root .hero-title { font-size: 2.5rem; }
+  .home-root .py-6 { padding: 3rem 0; }
+  .home-root .display-5 { font-size: 2rem; }
+}
+@media (max-width: 767px) {
+  .home-root .hero-section { padding: 2rem 0 3rem; }
+  .home-root .code-window { font-size: .75rem; }
+  .home-root .display-4 { font-size: 2rem; }
+}

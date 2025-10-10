@@ -1,0 +1,372 @@
+<div class="home-root">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" routerLink="/" (click)="closeNavbar()">
+        <i class="bi bi-diagram-3 text-primary"></i> MQTTHub
+      </a>
+
+      <!-- Angular toggler (sem JS do Bootstrap) -->
+      <button class="navbar-toggler" type="button" (click)="toggleNavbar()" aria-label="Alternar menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" [class.show]="navbarOpen()">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="#recursos" (click)="closeNavbar()">Recursos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#planos" (click)="closeNavbar()">Planos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#documentacao" (click)="closeNavbar()">Documentação</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-dark rounded-pill px-4" routerLink="/login" (click)="closeNavbar()">Login</a>
+          </li>
+          <li class="nav-item ms-2">
+            <a class="btn btn-dark rounded-pill px-4" routerLink="/login" (click)="closeNavbar()">Começar Grátis</a>
+            <!-- se tiver rota /signup, troque routerLink="/signup" -->
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+ <!-- SUBSTITUA do <div class="hero-visual p-4"> até o </div> que fecha a code-window -->
+<div class="hero-visual p-4">
+  <div class="code-window bg-dark text-light rounded-4 shadow-lg p-4">
+    <div class="d-flex gap-2 mb-3">
+      <div class="window-dot bg-danger rounded-circle"></div>
+      <div class="window-dot bg-warning rounded-circle"></div>
+      <div class="window-dot bg-success rounded-circle"></div>
+    </div>
+
+    <!-- Wrapper que desliga TUDO de binding/parsing dentro -->
+    <ng-container ngNonBindable>
+      <pre class="mb-0"><code class="text-light">
+<span class="text-info">const</span> mqtt = <span class="text-warning">require</span>(<span class="text-success">'mqtt'</span>);
+
+<span class="text-info">const</span> client = mqtt.<span class="text-warning">connect</span>(&#123;
+  <span class="text-info">host</span>: <span class="text-success">'seu-broker.mqtthub.com'</span>,
+  <span class="text-info">port</span>: <span class="text-danger">8883</span>,
+  <span class="text-info">protocol</span>: <span class="text-success">'mqtts'</span>
+&#125;);
+
+client.<span class="text-warning">on</span>(<span class="text-success">'connect'</span>, () =&gt; &#123;
+  console.<span class="text-warning">log</span>(<span class="text-success">'Conectado!'</span>);
+&#125;);
+      </code></pre>
+    </ng-container>
+  </div>
+</div>
+
+
+  <!-- Features -->
+  <section id="recursos" class="py-6 bg-light">
+    <div class="container">
+      <div class="text-center mb-5 pb-4">
+        <h2 class="display-5 fw-bold mb-3">Recursos Poderosos para IoT</h2>
+        <p class="lead text-muted">Tudo que você precisa para conectar e gerenciar seus dispositivos</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-primary bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-shield-check fs-2 text-primary"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Segurança Avançada</h3>
+            <p class="text-muted mb-0">TLS/SSL, autenticação por certificado e controle de acesso granular para proteger seus dados.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-success bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-speedometer2 fs-2 text-success"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Alta Performance</h3>
+            <p class="text-muted mb-0">Latência ultra-baixa e suporte para milhões de mensagens por segundo com escalabilidade automática.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-warning bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-graph-up-arrow fs-2 text-warning"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Monitoramento em Tempo Real</h3>
+            <p class="text-muted mb-0">Dashboard completo com métricas, logs e alertas para acompanhar seus dispositivos.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-info bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-cloud-arrow-up fs-2 text-info"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Deploy Instantâneo</h3>
+            <p class="text-muted mb-0">Seu broker MQTT pronto em menos de 60 segundos. Sem configuração complexa.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-danger bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-globe fs-2 text-danger"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">Infraestrutura Global</h3>
+            <p class="text-muted mb-0">Servidores em múltiplas regiões para garantir baixa latência em qualquer lugar do mundo.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card bg-white rounded-4 p-4 h-100 shadow-sm">
+            <div class="feature-icon bg-secondary bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+              <i class="bi bi-code-slash fs-2 text-secondary"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-3">API Completa</h3>
+            <p class="text-muted mb-0">REST API e SDKs para integração fácil com suas aplicações e automações.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-6">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <h3 class="display-4 fw-bold text-primary mb-2">99.9%</h3>
+            <p class="text-muted mb-0">Uptime SLA</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <h3 class="display-4 fw-bold text-primary mb-2">&lt;10ms</h3>
+            <p class="text-muted mb-0">Latência Média</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <h3 class="display-4 fw-bold text-primary mb-2">10M+</h3>
+            <p class="text-muted mb-0">Mensagens/dia</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <h3 class="display-4 fw-bold text-primary mb-2">24/7</h3>
+            <p class="text-muted mb-0">Suporte Técnico</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="planos" class="py-6 bg-light">
+    <div class="container">
+      <div class="text-center mb-5 pb-4">
+        <h2 class="display-5 fw-bold mb-3">Planos Flexíveis</h2>
+        <p class="lead text-muted">Escolha o plano ideal para seu projeto</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="pricing-card bg-white rounded-4 p-5 h-100 shadow-sm">
+            <h3 class="h5 fw-bold mb-3">Starter</h3>
+            <div class="mb-4"><span class="display-4 fw-bold">Grátis</span></div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> 100 dispositivos</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> 1M mensagens/mês</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> TLS/SSL incluído</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Dashboard básico</li>
+              <li class="mb-3 text-muted"><i class="bi bi-x-circle me-2"></i> Suporte prioritário</li>
+            </ul>
+            <a routerLink="/login" class="btn btn-outline-dark w-100 rounded-pill py-3">Começar Grátis</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="pricing-card bg-dark text-white rounded-4 p-5 h-100 shadow-lg position-relative">
+            <div class="badge bg-warning text-dark position-absolute top-0 start-50 translate-middle px-3 py-2">Mais Popular</div>
+            <h3 class="h5 fw-bold mb-3">Professional</h3>
+            <div class="mb-4">
+              <span class="display-4 fw-bold">$49</span>
+              <span class="text-white-50">/mês</span>
+            </div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> 1.000 dispositivos</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> 10M mensagens/mês</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> TLS/SSL + Auth avançada</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Dashboard completo</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Suporte prioritário</li>
+            </ul>
+            <a routerLink="/login" class="btn btn-warning w-100 rounded-pill py-3 text-dark fw-semibold">Começar Agora</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="pricing-card bg-white rounded-4 p-5 h-100 shadow-sm">
+            <h3 class="h5 fw-bold mb-3">Enterprise</h3>
+            <div class="mb-4"><span class="display-4 fw-bold">Custom</span></div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Dispositivos ilimitados</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Mensagens ilimitadas</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Segurança enterprise</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> SLA personalizado</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Suporte dedicado</li>
+            </ul>
+            <a routerLink="/login" class="btn btn-outline-dark w-100 rounded-pill py-3">Falar com Vendas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation -->
+  <section id="documentacao" class="py-6">
+    <div class="container">
+      <div class="text-center mb-5 pb-4">
+        <h2 class="display-5 fw-bold mb-3">Documentação Completa</h2>
+        <p class="lead text-muted">Guias e exemplos para começar rapidamente</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <a href="#" class="doc-card text-decoration-none">
+            <div class="bg-white rounded-4 p-4 h-100 shadow-sm hover-lift">
+              <div class="doc-icon bg-primary bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+                <i class="bi bi-rocket-takeoff fs-3 text-primary"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Quick Start</h4>
+              <p class="text-muted small mb-0">Comece em 5 minutos</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a href="#" class="doc-card text-decoration-none">
+            <div class="bg-white rounded-4 p-4 h-100 shadow-sm hover-lift">
+              <div class="doc-icon bg-success bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+                <i class="bi bi-file-code fs-3 text-success"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">API Reference</h4>
+              <p class="text-muted small mb-0">Documentação completa</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a href="#" class="doc-card text-decoration-none">
+            <div class="bg-white rounded-4 p-4 h-100 shadow-sm hover-lift">
+              <div class="doc-icon bg-warning bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+                <i class="bi bi-lightbulb fs-3 text-warning"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Exemplos</h4>
+              <p class="text-muted small mb-0">Código pronto para usar</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a href="#" class="doc-card text-decoration-none">
+            <div class="bg-white rounded-4 p-4 h-100 shadow-sm hover-lift">
+              <div class="doc-icon bg-info bg-opacity-10 rounded-3 p-3 d-inline-flex mb-3">
+                <i class="bi bi-headset fs-3 text-info"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Suporte</h4>
+              <p class="text-muted small mb-0">Estamos aqui para ajudar</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-6 bg-dark text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 text-center text-lg-start mb-4 mb-lg-0">
+          <h2 class="display-5 fw-bold mb-3">Pronto para começar?</h2>
+          <p class="lead mb-0">Crie sua conta gratuita e tenha seu broker MQTT funcionando em minutos.</p>
+        </div>
+        <div class="col-lg-4 text-center text-lg-end">
+          <a routerLink="/login" class="btn btn-light btn-lg rounded-pill px-5 py-3 fw-semibold">
+            Começar Grátis <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h5 class="fw-bold mb-3">
+            <i class="bi bi-diagram-3 text-primary"></i> MQTTHub
+          </h5>
+          <p class="text-muted">
+            Infraestrutura MQTT gerenciada para conectar seus dispositivos IoT com segurança e escalabilidade.
+          </p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-muted"><i class="bi bi-twitter fs-5"></i></a>
+            <a href="#" class="text-muted"><i class="bi bi-github fs-5"></i></a>
+            <a href="#" class="text-muted"><i class="bi bi-linkedin fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="fw-bold mb-3">Produto</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#recursos" class="text-muted text-decoration-none">Recursos</a></li>
+            <li class="mb-2"><a href="#planos" class="text-muted text-decoration-none">Planos</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Segurança</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Status</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="fw-bold mb-3">Recursos</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#documentacao" class="text-muted text-decoration-none">Documentação</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">API</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Blog</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Comunidade</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="fw-bold mb-3">Empresa</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Sobre</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Contato</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Carreiras</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Parceiros</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="fw-bold mb-3">Legal</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Privacidade</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Termos</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" />
+      <div class="text-center text-muted">
+        <p class="mb-0">&copy; {{ year }} MQTTHub. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</div>

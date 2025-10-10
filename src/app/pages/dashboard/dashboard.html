@@ -1,0 +1,43 @@
+<div class="dash-root">
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="icon-btn" (click)="toggleSidebar()" aria-label="alternar menu">
+      <i class="bi bi-list"></i>
+    </button>
+    <div class="brand">
+      <span class="logo">⌁</span>
+      <span class="title">Dashboard</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" aria-label="sair">
+      <i class="bi bi-box-arrow-right"></i>
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar (existe só dentro do dashboard) -->
+    <aside class="sidebar" [class.closed]="!sidebarOpen()">
+      <nav class="nav">
+        <a routerLink="mqtt" routerLinkActive="active" class="nav-item">
+          <i class="bi bi-rss"></i> <span>mqtt</span>
+        </a>
+        <a routerLink="devices" routerLinkActive="active" class="nav-item">
+          <i class="bi bi-hdd-network"></i> <span>devices</span>
+        </a>
+        <a routerLink="configuracoes" routerLinkActive="active" class="nav-item">
+          <i class="bi bi-gear"></i> <span>configurações</span>
+        </a>
+        <button class="nav-item danger" >
+          <i class="bi bi-box-arrow-right"></i> <span>sair</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="content">
+    <h1>Conteudo</h1>
+
+    
+    </main>
+  </div>
+</div>

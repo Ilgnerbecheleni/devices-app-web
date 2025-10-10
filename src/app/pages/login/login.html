@@ -1,0 +1,139 @@
+<div class="auth-container">
+  <div class="auth-pattern"></div>
+  
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-5 col-lg-4">
+        <div class="auth-card">
+           Logo e Título 
+          <div class="text-center mb-4">
+            <div class="auth-logo mb-3">
+              <i class="bi bi-diagram-3-fill"></i>
+            </div>
+            <h2 class="auth-title">Bem-vindo de volta</h2>
+            <p class="text-muted">Entre na sua conta MQTTHub</p>
+          </div>
+
+           Mensagem de Erro 
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+          </div>
+
+           Formulário de Login 
+          <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email" 
+                  name="email"
+                  [(ngModel)]="email"
+                  placeholder="seu@email.com"
+                  required
+                  email
+                  [disabled]="isLoading">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Senha</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="password"
+                  name="password"
+                  [(ngModel)]="password"
+                  placeholder="••••••••"
+                  required
+                  [disabled]="isLoading">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input 
+                  class="form-check-input" 
+                  type="checkbox" 
+                  id="rememberMe"
+                  name="rememberMe"
+                  [(ngModel)]="rememberMe"
+                  [disabled]="isLoading">
+                <label class="form-check-label" for="rememberMe">
+                  Lembrar-me
+                </label>
+              </div>
+              <a href="#" class="text-decoration-none">Esqueceu a senha?</a>
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100 mb-3"
+              [disabled]="isLoading || !loginForm.valid">
+              <span *ngIf="!isLoading">Entrar</span>
+              <span *ngIf="isLoading">
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Entrando...
+              </span>
+            </button>
+          </form>
+
+           Divider 
+          <div class="auth-divider">
+            <span>ou continue com</span>
+          </div>
+
+           Social Login 
+          <div class="row g-2 mb-4">
+            <div class="col-6">
+              <button 
+                type="button" 
+                class="btn btn-outline-secondary w-100"
+                (click)="loginWithGithub()"
+                [disabled]="isLoading">
+                <i class="bi bi-github me-2"></i>
+                GitHub
+              </button>
+            </div>
+            <div class="col-6">
+              <button 
+                type="button" 
+                class="btn btn-outline-secondary w-100"
+                (click)="loginWithGoogle()"
+                [disabled]="isLoading">
+                <i class="bi bi-google me-2"></i>
+                Google
+              </button>
+            </div>
+          </div>
+
+           Link para Cadastro 
+          <div class="text-center">
+            <p class="text-muted mb-0">
+              Não tem uma conta? 
+              <a routerLink="/cadastro" class="text-decoration-none fw-semibold">Cadastre-se gratuitamente</a>
+            </p>
+          </div>
+
+           Link para Home 
+          <div class="text-center mt-3">
+            <a routerLink="/" class="text-muted text-decoration-none">
+              <i class="bi bi-arrow-left me-2"></i>
+              Voltar para home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
